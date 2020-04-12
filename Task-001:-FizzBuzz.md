@@ -2,7 +2,9 @@
 Find all multiples of 3 & 5 within a range of 1000. Return multiples of 3 as `Fizz`, multiples of 5 as `Buzz` and multiples of both as `FizzBuzz`.
 
 ## Step by step guide
-For this task our tests are already written. All the tests will fail at this point and it's our job to write code that will make them pass. Let's change to the directory of the task `./typescript-tasks/001-fizzbuzz` and run the tests. We can do this using the `describe` block description.
+For this task our tests are already written. All the tests will fail at this point and it's our job to write code that will make them pass. This is called TDD or Test Driven Development and is a very disciplined approach to development. The general principle behind this is to write you tests first then write the minimal amount of code to make that test pass. This allows for the writing of very lean and easy to refactor code.
+
+Let's change to the directory of the task `./typescript-tasks/001-fizzbuzz` and run the tests. We can do this using the `describe` block description.
 
 `yarn test -t "fizzBuzz"`
 
@@ -10,10 +12,12 @@ Alternatively if we want to run a specific test then we can use the test descrip
 
 `yarn test -t "Should return Fizz if value is multiple of 3"`
 
-Let's focus firstly on getting this test to pass. Start by creating a fizzBuzz function and exporting it.
+Let's focus firstly on getting this test to pass. Start by creating a fizzBuzz function and exporting it. While we are at it let's add another function called `fizzBuzzLogger` for use later. This is to stop the tests complaining about unused imports. 
 
 ```typescript
 export const fizzBuzz = () => {};
+
+export const fizzBuzzLogger = () => {};
 ```
 
 The `export` before the function allows us to access it in our test file using `import { fizzBuzz } from "./001-fizzbuzz"`. Next we need to add an argument for the function. Let's simply call this `value`. Because TypeScript uses static typing, we need to also provide a type for our `value` argument. The most common types you will use are `string`, `number` and `boolean`. TypeScript also allows you to create custom types, classes, interfaces and enums that can be used in all sorts of cool ways but we will get to these in later tasks. For this case we want to pass numbers into the function so let's give the argument a type of `number`.  
@@ -21,7 +25,59 @@ The `export` before the function allows us to access it in our test file using `
 ```typescript
 export const fizzBuzz = (value: number) => {};
 ```
+Next let's add logic to check if our provided value is a multiple of 3. Add a variable named `isFizz` and use the condition `value % 3 === 0` to see if the provide value is a multiple of 3. What this is essentially doing is saying divide value by 3 `value % 3` and check the remaining amount is 0 `=== 0`.
+
+```typescript
+export const fizzBuzz = (value: number) => {
+  const isFizz = value % 3 === 0;
+};
+```
+
+We are now able to use this variable to check if the provided value is multiple of 3 and return `Fizz` if `true`. We will use a simple `if` statement to do this.
+
+```typescript
+export const fizzBuzz = (value: number) => {
+  const isFizz = value % 3 === 0;
   
+  if (isFizz) {
+    return "Fizz";
+  } 
+};
+```
+
+If we now run our test again `yarn test -t "Should return Fizz if value is multiple of 3"`. Congratulation the test now passes. 
+
+Let's focus on fixing the next test `yarn test -t "Should return Buzz if value is multiple of 5"`. Same as before let's add variable for checking if the given value is a multiple of 5 and name it `isBuzz`.
+
+```typescript
+export const fizzBuzz = (value: number) => {
+  const isFizz = value % 3 === 0;
+  const isBuzz = value % 5 === 0;
+  
+  if (isFizz) {
+    return "Fizz";
+  } 
+};
+```
+
+Same as before, we are now able to use this variable to check if the value is multiple of 5 and return `Buzz`. We will do this using an `else if` statement.
+
+```typescript
+export const fizzBuzz = (value: number) => {
+  const isFizz = value % 3 === 0;
+  const isBuzz = value % 5 === 0;
+  
+  if (isFizz) {
+    return "Fizz";
+  } else if (isBuzz) {
+    return "Buzz";
+  }
+};
+```
+
+If we now run our test again `yarn test -t "Should return Buzz if value is multiple of 5"`. Congratulation the test now passes.
+
+
 
 ## Completed Solution 
 
