@@ -98,7 +98,7 @@ If we now run our test again `yarn test -t "Should return FizzBuzz if value is m
 
 `yarn test -t "fizzBuzz`
 
-Great! all three are still passing. This allows us to do a bit of refactoring and have confidence that we've not broken anything. These are the real benefits of coding using TDD. Let's update the function so that the `FizzBuzz` check is preformed in the initial `if` statement and the other checks in the subsequent `else if statements`. 
+Great! all three are still passing. This allows us to do a bit of refactoring and have confidence that we've not broken anything. These are the real benefits of coding using TDD. Let's update the function so that the `FizzBuzz` check is preformed in the initial `if` statement and the other checks in the subsequent `else if` statements. 
 
 ```typescript
 export const fizzBuzz = (value: number) => {
@@ -117,7 +117,7 @@ export const fizzBuzz = (value: number) => {
 
 If we now run our tests again `yarn test -t "fizzBuzz"`. Fantastic our tests are still passing. 
 
-Last test to focus on for this section is `yarn test -t "Should return value if value is not a multiple of 3 or 5"`. For this we simply want to return the given value if it does not match our custom conditions. To do this let's add a final `else` statement and return the value.
+Last test to focus on for this section is `yarn test -t "Should return value if value is not a multiple of 3 or 5"`. For this we simply want to return the given value if it does not match our custom conditions. To do this add a final `else` statement and return the value.
 
 ```typescript
 export const fizzBuzz = (value: number) => {
@@ -168,7 +168,7 @@ export const fizzBuzzLogger = (range: number) => {
 
 Let's run all the tests for the final time.
 
-`yarn test -t "fizzBuzz`
+`yarn test -t "fizzBuzz"`
 
 Congratulations all the tests are passing and you have completed the first task. Will see you on the [next task](https://github.com/MrKiplin/learn-typescript/wiki/Task-002:-FizzBuzz---Switch-Statement). 
 
