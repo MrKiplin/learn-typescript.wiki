@@ -96,7 +96,7 @@ export const fizzBuzz = (value: number) => {
 
 If we now run our test again `yarn test -t "Should return FizzBuzz if value is multiple of 3 & 5"`. Congratulation the test now passes. At this stage let's run all the tests to check that all three are still passing.
 
-`yarn test -t "fizzBuzz`
+`yarn test -t "fizzBuzz"`
 
 Great! all three are still passing. This allows us to do a bit of refactoring and have confidence that we've not broken anything. These are the real benefits of coding using TDD. Let's update the function so that the `FizzBuzz` check is preformed in the initial `if` statement and the other checks in the subsequent `else if` statements. 
 
