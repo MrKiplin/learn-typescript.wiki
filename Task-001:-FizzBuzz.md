@@ -1,4 +1,4 @@
-## Task Description
+## Task description
 Find all multiples of 3 & 5 within a range of 1000. Return multiples of 3 as `Fizz`, multiples of 5 as `Buzz` and multiples of both as `FizzBuzz`.
 
 ## Step by step guide
@@ -117,7 +117,7 @@ export const fizzBuzz = (value: number) => {
 
 If we now run our tests again `yarn test -t "fizzBuzz"`. Fantastic our tests are still passing. 
 
-Last test to focus on for this section is `yarn test -t "Should return value if value is not a multiple of 3 or 5"`. For this we simply want to return the given value if it does not match our custom conditions. To do this lets add a final `else` statement and return the value.
+Last test to focus on for this section is `yarn test -t "Should return value if value is not a multiple of 3 or 5"`. For this we simply want to return the given value if it does not match our custom conditions. To do this let's add a final `else` statement and return the value.
 
 ```typescript
 export const fizzBuzz = (value: number) => {
@@ -144,7 +144,35 @@ Let's move on to the last test `yarn test -t "Should return an array containing 
 export const fizzBuzzLogger = (range: number) => {};
 ```
 
-## Completed Solution 
+Next step is to set a blank array and return it. We will us this to push the returned values to using our new `fizzBuzz` function.
+
+```typescript
+export const fizzBuzzLogger = (range: number) => {
+  const values = [];
+
+  return values;
+};
+```
+
+Next let's iterate through our provided range using a `for` loop and call our `fizzBuzz` function for each value in the range. We then want to push the returned value to our `values` variable.
+
+```typescript
+export const fizzBuzzLogger = (range: number) => {
+  const values = [];
+  for (let value = 0; value <= range; value++) {
+    values.push(fizzBuzz(value));
+  }
+  return values;
+};
+```
+
+Let's run all the tests for the final time.
+
+`yarn test -t "fizzBuzz`
+
+Congratulations all the tests are passing and you have completed the first task. Will see you on the [next task](https://github.com/MrKiplin/learn-typescript/wiki/Task-002:-FizzBuzz---Switch-Statement). 
+
+## Completed solution 
 
 ### 001-fizzbuzz.ts
 
@@ -179,10 +207,6 @@ export const fizzBuzzLogger = (range: number) => {
 import { fizzBuzz, fizzBuzzLogger } from "./001-fizzbuzz";
 
 describe("fizzBuzz", () => {
-  it("Should return FizzBuzz if value is multiple of 3 & 5", () => {
-    const result = fizzBuzz(0);
-    expect(result).toMatch("FizzBuzz");
-  });
   it("Should return Fizz if value is multiple of 3", () => {
     const result = fizzBuzz(3);
     expect(result).toMatch("Fizz");
@@ -190,6 +214,10 @@ describe("fizzBuzz", () => {
   it("Should return Buzz if value is multiple of 5", () => {
     const result = fizzBuzz(5);
     expect(result).toMatch("Buzz");
+  });
+  it("Should return FizzBuzz if value is multiple of 3 & 5", () => {
+    const result = fizzBuzz(0);
+    expect(result).toMatch("FizzBuzz");
   });
   it("Should return value if value is not a multiple of 3 or 5", () => {
     const result = fizzBuzz(1);
