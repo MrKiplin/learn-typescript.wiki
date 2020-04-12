@@ -77,7 +77,72 @@ export const fizzBuzz = (value: number) => {
 
 If we now run our test again `yarn test -t "Should return Buzz if value is multiple of 5"`. Congratulation the test now passes.
 
+Let's switch our attention to the next test yarn test -t "Should return FizzBuzz if value is multiple of 3 & 5". We already have the logic to check for multiples of 3 and 5 so let's add another `if else` statement and check if the provided value is multiple of both and if `true` return `FizzBuzz`.
 
+```typescript
+export const fizzBuzz = (value: number) => {
+  const isFizz = value % 3 === 0;
+  const isBuzz = value % 5 === 0;
+  
+  if (isFizz) {
+    return "Fizz";
+  } else if (isBuzz) {
+    return "Buzz";
+  } else if (isFizz && isBuzz) {
+    return "FizzBuzz";
+  }
+};
+```
+
+If we now run our test again `yarn test -t "Should return FizzBuzz if value is multiple of 3 & 5"`. Congratulation the test now passes. At this stage let's run all the tests to check that all three are still passing.
+
+`yarn test -t "fizzBuzz`
+
+Great! all three are still passing. This allows us to do a bit of refactoring and have confidence that we've not broken anything. These are the real benefits of coding using TDD. Let's update the function so that the `FizzBuzz` check is preformed in the initial `if` statement and the other checks in the subsequent `else if statements`. 
+
+```typescript
+export const fizzBuzz = (value: number) => {
+  const isFizz = value % 3 === 0;
+  const isBuzz = value % 5 === 0;
+
+  if (isFizz && isBuzz) {
+    return "FizzBuzz";
+  } else if (isFizz) {
+    return "Fizz";
+  } else if (isBuzz) {
+    return "Buzz";
+  }
+};
+```
+
+If we now run our tests again `yarn test -t "fizzBuzz"`. Fantastic our tests are still passing. 
+
+Last test to focus on for this section is `yarn test -t "Should return value if value is not a multiple of 3 or 5"`. For this we simply want to return the given value if it does not match our custom conditions. To do this lets add a final `else` statement and return the value.
+
+```typescript
+export const fizzBuzz = (value: number) => {
+  const isFizz = value % 3 === 0;
+  const isBuzz = value % 5 === 0;
+
+  if (isFizz && isBuzz) {
+    return "FizzBuzz";
+  } else if (isFizz) {
+    return "Fizz";
+  } else if (isBuzz) {
+    return "Buzz";
+  } else {
+    return value;
+  }
+};
+```
+
+If we now run our test again `yarn test -t "Should return value if value is not a multiple of 3 or 5"`. Congratulation the test now passes.
+
+Let's move on to the last test `yarn test -t "Should return an array containing FizzBuzz, Fizz, Buzz & values"`. Firstly let's add an argument to our `fizzBuzzLogger`. Because we want to pass this function a range to iterate over, let's call this `range` and give it a type of `number`.
+
+```typescript
+export const fizzBuzzLogger = (range: number) => {};
+```
 
 ## Completed Solution 
 
