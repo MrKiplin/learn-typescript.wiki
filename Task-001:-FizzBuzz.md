@@ -1,3 +1,28 @@
+## Task Description
+Find all multiples of 3 & 5 within a range of 1000. Return multiples of 3 as `Fizz`, multiples of 5 as `Buzz` and multiples of both as `FizzBuzz`.
+
+## Step by step guide
+For this task our tests are already written. All the tests will fail at this point and it's our job to write code that will make them pass. Let's change to the directory of the task `./typescript-tasks/001-fizzbuzz` and run the tests. We can do this using the `describe` block description.
+
+`yarn test -t "fizzBuzz"`
+
+Alternatively if we want to run a specific test then we can use the test description.
+
+`yarn test -t "Should return Fizz if value is multiple of 3"`
+
+Let's focus firstly on getting this test to pass. Start by creating a fizzBuzz function and exporting it.
+
+```typescript
+export const fizzBuzz = () => {};
+```
+
+The `export` before the function allows us to access it in our test file using `import { fizzBuzz } from "./001-fizzbuzz"`. Next we need to add an argument for the function. Let's simply call this `value`. Because TypeScript uses static typing, we need to also provide a type for our `value` argument. The most common types you will use are `string`, `number` and `boolean`. TypeScript also allows you to create custom types, classes, interfaces and enums that can be used in all sorts of cool ways but we will get to these in later tasks. For this case we want to pass numbers into the function so let's give the argument a type of `number`.  
+
+```typescript
+export const fizzBuzz = (value: number) => {};
+```
+  
+
 ## Completed Solution 
 
 ### 001-fizzbuzz.ts
