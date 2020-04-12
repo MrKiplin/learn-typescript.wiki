@@ -1,4 +1,4 @@
-## Solution
+## Completed Solution 
 
 ### 001-fizzbuzz.ts
 
