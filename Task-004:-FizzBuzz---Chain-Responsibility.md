@@ -90,7 +90,7 @@ export const fizzBuzzLogger = (range: number) => {
 ```typescript
 import { fizzBuzz, fizzBuzzLogger } from "./003-fizzbuzz-chain-responsibility";
 
-describe("003-fizzBuzz", () => {
+describe("fizzBuzzChainResponsibility", () => {
   it("Should return FizzBuzz if value is multiple of 3 & 5", () => {
     const result = fizzBuzz(0);
     expect(result).toMatch("FizzBuzz");
