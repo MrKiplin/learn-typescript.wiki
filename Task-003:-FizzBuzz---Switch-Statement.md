@@ -6,7 +6,7 @@ Coming soon......
 
 ## Completed solution 
 
-### 002-fizzbuzz-switch-statement.ts
+### 003-fizzbuzz-switch-statement.ts
 
 ```typescript
 export const fizzBuzzSwitchStatement = (value: number) => {
@@ -31,7 +31,7 @@ export const fizzBuzzSwitchStatementLogger = (range: number) =>
     .map((_, index) => fizzBuzzSwitchStatement(index));
 ``` 
 
-### 002-fizzbuzz-switch-statement.spec.ts
+### 003-fizzbuzz-switch-statement.spec.ts
 
 ```typescript
 import {
