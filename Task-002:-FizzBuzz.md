@@ -206,7 +206,7 @@ export const fizzBuzzLogger = (range: number) => {
 ```typescript
 import { fizzBuzz, fizzBuzzLogger } from "./001-fizzbuzz";
 
-describe("001-fizzBuzz", () => {
+describe("fizzBuzz", () => {
   it("Should return Fizz if value is multiple of 3", () => {
     const result = fizzBuzz(3);
     expect(result).toMatch("Fizz");
