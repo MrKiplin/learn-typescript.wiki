@@ -6,7 +6,7 @@ Coming soon......
 
 ## Completed solution 
 
-### 003-fizzbuzz-chain-responsibility.ts
+### 004-fizzbuzz-chain-responsibility.ts
 
 ```typescript
 interface Handler {
@@ -85,7 +85,7 @@ export const fizzBuzzLogger = (range: number) => {
 };
 ``` 
 
-### 003-fizzbuzz-chain-responsibility.spec.ts
+### 004-fizzbuzz-chain-responsibility.spec.ts
 
 ```typescript
 import { fizzBuzz, fizzBuzzLogger } from "./003-fizzbuzz-chain-responsibility";
