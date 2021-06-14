@@ -39,7 +39,7 @@ import {
   fizzBuzzSwitchStatementLogger,
 } from "./002-fizzbuzz-switch-statement";
 
-describe("002-fizzBuzz", () => {
+describe("fizzBuzzSwitchStatement", () => {
   it.each([
     [fizzBuzzSwitchStatement(3), "Fizz"],
     [fizzBuzzSwitchStatement(5), "Buzz"],
