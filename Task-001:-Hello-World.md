@@ -20,7 +20,7 @@ export const helloWorld = (): string => {
 ```typescript
 import { helloWorld } from "./001-hello-world";
 
-describe("001-helloWorld", () => {
+describe("helloWorld", () => {
   it("Should return string of Hello World", async () => {
     const result = helloWorld();
     expect(result).toEqual("Hello World");
