@@ -174,7 +174,7 @@ Congratulations all the tests are passing and you have completed the first task.
 
 ## Completed solution 
 
-### 001-fizzbuzz.ts
+### 002-fizzbuzz.ts
 
 ```typescript
 export const fizzBuzz = (value: number) => {
@@ -201,7 +201,7 @@ export const fizzBuzzLogger = (range: number) => {
 };
 ``` 
 
-### 001-fizzbuzz.spec.ts
+### 002-fizzbuzz.spec.ts
 
 ```typescript
 import { fizzBuzz, fizzBuzzLogger } from "./001-fizzbuzz";
